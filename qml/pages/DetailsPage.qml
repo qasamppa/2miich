@@ -28,6 +28,10 @@ Page {
     id: page
     property variant details
 
+    // Both crests in the header get the same box, whatever size the
+    // image files have; three equal parts: crest, score, crest.
+    readonly property real logoSize: Math.min(width * 0.3, Theme.itemSizeHuge * 2)
+
     ShotsModel {
         id: shotsModel
         season: details ? details.season : 0
@@ -93,7 +97,8 @@ Page {
             }
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                Image {
+                TeamLogo {
+                    size: page.logoSize
                     source: 'image://cache/' + details.homelogo
                 }
 
@@ -127,7 +132,8 @@ Page {
                     }
                 }
 
-                Image {
+                TeamLogo {
+                    size: page.logoSize
                     source: 'image://cache/' + details.awaylogo
                 }
             }
